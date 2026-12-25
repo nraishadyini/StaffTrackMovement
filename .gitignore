@@ -1,0 +1,31 @@
+# Build folders
+/build/
+/dist/
+/build_backup/
+/build_backup_2/
+/dist_backup/
+/dist_backup_2/
+
+# NetBeans private settings
+/nbproject/private/
+
+# Compiled files
+*.class
+*.log
+
+# Database backups
+/database/*.sql
+*.sql
+*.sql.zip
+
+# Local launcher
+/RUN.bat
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.bak
