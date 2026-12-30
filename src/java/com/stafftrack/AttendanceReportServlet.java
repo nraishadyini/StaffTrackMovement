@@ -107,10 +107,20 @@ public class AttendanceReportServlet extends HttpServlet {
                     ps.executeUpdate();
                 }
 
-                // Retrieve attendance records
+                // Retrieve attendance records with calculated status
                 String selectSQL =
                     "SELECT a.attendance_id, u.full_name, " +
-                    "a.clock_in, a.clock_out, a.status " +
+                    "a.clock_in, a.clock_out, " +
+                    "CASE " +
+                    "WHEN a.clock_out IS NOT NULL THEN 'OUT' " +
+                    "WHEN EXISTS ( " +
+                    "    SELECT 1 FROM break_records b " +
+                    "    WHERE b.attendance_id = a.attendance_id " +
+                    "    AND b.break_start IS NOT NULL " +
+                    "    AND b.break_end IS NULL " +
+                    ") THEN 'ON BREAK' " +
+                    "ELSE 'IN' " +
+                    "END AS display_status " +
                     "FROM attendances a " +
                     "JOIN users u ON a.user_id = u.user_id " +
                     "WHERE DATE(a.clock_in) BETWEEN ? AND ? " +
@@ -144,7 +154,7 @@ public class AttendanceReportServlet extends HttpServlet {
                             row.put("clock_out",
                                     rs.getTimestamp("clock_out"));
 
-                           row.put("status",
+                            row.put("status",
                                     rs.getString("display_status"));
 
                             reportList.add(row);
