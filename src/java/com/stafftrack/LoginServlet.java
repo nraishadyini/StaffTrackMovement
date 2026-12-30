@@ -35,9 +35,9 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
-     String sql =
-    "SELECT user_id, username, full_name, role, password_hash " +
-    "FROM users WHERE username = ? AND active = 1";
+        String sql =
+            "SELECT user_id, username, full_name, role, password " +
+            "FROM users WHERE username = ? AND active = 1";
 
         try (
             Connection connection = DBConnection.getConnection();
@@ -52,12 +52,9 @@ public class LoginServlet extends HttpServlet {
                 if (result.next()) {
 
                     String storedPassword =
-                        result.getString("password_hash");
+                        result.getString("password");
 
-                    String enteredPassword =
-                        PasswordUtil.sha256(password);
-
-                    if (enteredPassword.equalsIgnoreCase(storedPassword)) {
+                    if (password.equals(storedPassword)) {
 
                         HttpSession session = request.getSession();
 
@@ -93,3 +90,5 @@ public class LoginServlet extends HttpServlet {
         }
     }
 }
+
+
