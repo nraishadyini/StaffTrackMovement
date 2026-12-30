@@ -144,8 +144,8 @@ public class AttendanceReportServlet extends HttpServlet {
                             row.put("clock_out",
                                     rs.getTimestamp("clock_out"));
 
-                            row.put("status",
-                                    rs.getString("status"));
+                           row.put("status",
+                                    rs.getString("display_status"));
 
                             reportList.add(row);
                         }
